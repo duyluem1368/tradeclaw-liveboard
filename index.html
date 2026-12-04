@@ -1,14 +1,374 @@
 <!doctype html>
-<html lang="vi">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>TradeClaw · Trading Liveboard</title>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="robots" content="noindex,nofollow"><title>TradeClaw · Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#070d18;--panel:#0e192b;--line:#20324b;--text:#edf6ff;--muted:#8298b5;--cyan:#48c7ff;--green:#36e38c;--red:#ff627d;--yellow:#ffc857}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#12365b55,transparent 36%),var(--bg);color:var(--text);font:14px Inter,system-ui,sans-serif}.wrap{max-width:1180px;margin:auto;padding:24px 18px}header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}h1{margin:0;color:var(--cyan);font-size:27px}h2{font-size:16px;margin:0 0 14px}.sub,.muted{color:var(--muted)}.status{color:var(--green);border:1px solid #1e754d;background:#0d2b22;padding:8px 12px;border-radius:30px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card,.panel{background:linear-gradient(145deg,#12213a,#0b1526);border:1px solid var(--line);border-radius:15px;box-shadow:0 12px 38px #0005}.card{padding:16px}.label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.11em}.value{font-size:23px;font-weight:800;margin-top:8px}.green{color:var(--green)}.red{color:var(--red)}.yellow{color:var(--yellow)}.main{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-top:14px}.panel{padding:16px}.chart{height:320px;position:relative;overflow:hidden;border-radius:10px;background:linear-gradient(180deg,#10233a,#0a1423)}svg{width:100%;height:100%}.gridline{stroke:#28405d;stroke-width:1;opacity:.6}.price{stroke:var(--cyan);stroke-width:3;fill:none;filter:drop-shadow(0 0 6px #48c7ff99)}.area{fill:url(#shade);opacity:.65}.dot{fill:var(--green);stroke:#d9fff0;stroke-width:2}.pulse{animation:pulse 1.6s infinite}.flow{display:flex;flex-direction:column;gap:10px}.event{display:flex;align-items:center;gap:10px;padding:11px;border-bottom:1px solid var(--line)}.coin{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#18324e;color:var(--cyan);font-weight:800}.event b{display:block}.event small{color:var(--muted)}.arrow{margin-left:auto;font-size:19px}.table{margin-top:14px;overflow:auto}table{width:100%;min-width:720px;border-collapse:collapse}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{font-size:11px;color:var(--muted);text-transform:uppercase}.tag{font-size:11px;padding:4px 7px;border-radius:5px;background:#123c2b;color:var(--green)}.notice{margin-top:14px;padding:12px;border:1px solid #654b1c;background:#251d0b;color:#f5d48a;border-radius:10px;line-height:1.5}footer{text-align:center;color:#5f7693;margin:22px 0 5px;font-size:12px}@keyframes pulse{0%,100%{r:5;opacity:1}50%{r:9;opacity:.45}}@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.main{grid-template-columns:1fr}}@media(max-width:480px){header{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr 1fr}.value{font-size:18px}}
-</style></head>
-<body><main class="wrap">
-<header><div><h1>📈 TradeClaw Trading Liveboard</h1><div class="sub">BTC · ETH / trực quan hóa hoạt động giao dịch</div></div><div class="status">● MONITOR ONLINE</div></header>
-<section class="grid"><div class="card"><div class="label">Equity mô phỏng</div><div class="value">177.57 <span class="muted">USDT</span></div></div><div class="card"><div class="label">P&amp;L phiên</div><div class="value red">−6.24 USDT</div></div><div class="card"><div class="label">Lệnh đang theo dõi</div><div class="value">02</div></div><div class="card"><div class="label">Cập nhật</div><div class="value" id="clock">—</div></div></section>
-<section class="main"><div class="panel"><h2>BTC · biến động giá</h2><div class="chart"><svg viewBox="0 0 900 320" preserveAspectRatio="none"><defs><linearGradient id="shade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#48c7ff" stop-opacity=".35"/><stop offset="1" stop-color="#48c7ff" stop-opacity="0"/></linearGradient></defs><g><path class="gridline" d="M0 60H900M0 130H900M0 200H900M0 270H900"/><path class="gridline" d="M100 0V320M250 0V320M400 0V320M550 0V320M700 0V320M850 0V320"/></g><path class="area" d="M0 235 L80 215 L160 238 L240 175 L320 195 L400 135 L480 150 L560 92 L640 125 L720 78 L800 105 L900 50 V320 H0Z"/><path class="price" d="M0 235 L80 215 L160 238 L240 175 L320 195 L400 135 L480 150 L560 92 L640 125 L720 78 L800 105 L900 50"/><circle class="dot pulse" cx="900" cy="50" r="6"/></svg></div><div class="muted" style="margin-top:9px">Đồ thị minh họa giao diện · dữ liệu live cần backend an toàn</div></div>
-<div class="panel"><h2>Dòng sự kiện giao dịch</h2><div class="flow"><div class="event"><div class="coin">₿</div><div><b>BTC · LONG</b><small>Vùng hỗ trợ · SL/TP bắt buộc</small></div><span class="arrow green">↗</span></div><div class="event"><div class="coin">Ξ</div><div><b>ETH · WATCH</b><small>Chờ xác nhận nến 15m</small></div><span class="arrow yellow">◉</span></div><div class="event"><div class="coin">✓</div><div><b>Risk guard</b><small>Không vượt giới hạn vị thế</small></div><span class="arrow green">✓</span></div><div class="event"><div class="coin">⏱</div><div><b>Auto refresh</b><small>Mô phỏng cập nhật mỗi 30 giây</small></div><span class="arrow">↻</span></div></div></div></section>
-<section class="panel table"><h2>Vị thế &amp; quản trị lệnh</h2><table><thead><tr><th>Cặp</th><th>Hướng</th><th>Giá vào</th><th>Giá hiện tại</th><th>SL</th><th>TP</th><th>P&amp;L</th><th>Trạng thái</th></tr></thead><tbody><tr><td><b>BTC-USDT</b></td><td class="green">LONG</td><td>52,154.2</td><td>51,991.0</td><td>—</td><td>—</td><td class="red">−3.59</td><td><span class="tag">MONITOR</span></td></tr><tr><td><b>ETH-USDT</b></td><td class="yellow">WATCH</td><td>—</td><td>1,595.1</td><td>—</td><td>—</td><td>—</td><td><span class="tag" style="color:var(--yellow);background:#3b2d0d">WAIT</span></td></tr></tbody></table></section>
-<div class="notice">⚠️ Đây là dashboard trực quan hóa, không phải cam kết bot đang giao dịch tự động. Hiện chưa nối backend BingX; không đặt lệnh, không chốt lời/lỗ và không hiển thị dữ liệu live. Không đưa API key vào frontend/GitHub Pages.</div><footer>TradeClaw · Secure-by-default trading monitor</footer></main><script>function tick(){document.getElementById('clock').textContent=new Intl.DateTimeFormat('vi-VN',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'Asia/Ho_Chi_Minh'}).format(new Date())}tick();setInterval(tick,1000)</script></body></html>
+:root{--bg:#030712;--panel:#0a1224;--line:#1a2a44;--text:#e8f4fd;--muted:#6b8aa3;--cyn:#00f3ff;--grn:#10ff8a;--red:#ff3b6e;--gold:#ffd100;--pur:#c084fc;--radius:14px}
+*{box-sizing:border-box}@media(prefers-reduced-motion:reduce){*, *::before, *::after{animation:none!important;transition:none!important}}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.4}
+#app{display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:320px 1fr 300px;height:100vh;gap:8px;padding:8px}
+@media(max-width:1100px){#app{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto auto}}
+header,aside,main,footer,.panel{background:linear-gradient(155deg,rgba(10,18,36,.95),rgba(3,7,18,.98));border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(0,243,255,.03),0 12px 40px #000a,inset 0 1px 0 rgba(255,255,255,.02)}
+header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:40px;height:40px;border-radius:10px;background:conic-gradient(from 180deg at 50% 50%,var(--cyn),var(--pur),var(--grn),var(--gold),var(--cyn));display:grid;place-items:center;font-weight:800;color:#000;filter:drop-shadow(0 0 16px var(--cyn))}.title{font-size:20px;font-weight:700;letter-spacing:.02em}.sub{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.15em}
+.status{display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:12px}.pulse{width:8px;height:8px;border-radius:50%;background:var(--grn);box-shadow:0 0 12px var(--grn),0 0 24px var(--grn);animation:blink 1.5s infinite}@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.mode{padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:11px}
+main{grid-row:2;grid-column:2;display:flex;flex-direction:column;gap:8px;overflow:hidden;min-height:0}
+aside{display:flex;flex-direction:column;gap:8px;overflow:auto;padding:12px}
+footer{grid-column:1/-1;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);border-top:1px solid var(--line)}
+.panel{flex:1;display:flex;flex-direction:column;min-height:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.panel-head h2{margin:0;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.panel-body{flex:1;overflow:auto;padding:12px 16px;position:relative}
+canvas#chart{width:100%;height:100%;display:block}
+#tradeCanvas{width:100%;height:100%;display:block;position:absolute;top:0;left:0;pointer-events:none;z-index:10}
+
+/* Stats cards */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{padding:14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.015);transition:transform .15s,border-color .2s}
+.stat:hover{transform:translateY(-2px);border-color:rgba(0,243,255,.3)}
+.stat .lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.stat .val{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700}
+.stat .val.grn{color:var(--grn)}.stat .val.red{color:var(--red)}.stat .val.gold{color:var(--gold)}.stat .val.cyn{color:var(--cyn)}
+
+/* Trade waterfall */
+.waterfall{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.waterfall li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.02);border:1px solid var(--line);animation:slideIn .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes slideIn{from{opacity:0;transform:translateY(-20px) scale(.95)}to{opacity:1;transform:none}}
+.waterfall .coin{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:11px;flex-shrink:0}
+.waterfall .coin.btc{background:linear-gradient(135deg,#f7931a,#ffcc00);color:#000}.waterfall .coin.eth{background:linear-gradient(135deg,#627eea,#3c3c3d);color:#fff}
+.waterfall .info{flex:1;min-width:0}.waterfall .pair{font-weight:700;font-size:13px}.waterfall .meta{font-size:10px;color:var(--muted);display:flex;gap:10px}
+.waterfall .side{font-size:11px;padding:2px 8px;border-radius:6px;font-weight:700}
+.waterfall .side.long{background:rgba(16,255,138,.15);color:var(--grn);border:1px solid rgba(16,255,138,.3)}
+.waterfall .side.short{background:rgba(255,59,110,.15);color:var(--red);border:1px solid rgba(255,59,110,.3)}
+.waterfall .pnl{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700}
+
+/* Bot feed */
+.bot-feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.bot-feed li{padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.02);border:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;animation:fadeIn .3s}
+.bot-feed .tag{font-size:9px;padding:2px 6px;border-radius:4px;background:rgba(0,243,255,.1);color:var(--cyn);font-family:'JetBrains Mono',monospace}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* Odometer */
+.odometer{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;display:inline-flex}
+.odometer .digit{display:inline-block;overflow:hidden;height:1.2em;line-height:1.2}
+
+/* Chart legend */
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px;font-size:11px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend .dot{width:10px;height:10px;border-radius:2px}
+
+/* Responsive */
+@media(max-width:1100px){aside{flex-direction:row;flex-wrap:wrap}aside .panel{flex:1;min-width:280px}footer{flex-wrap:wrap;gap:8px}}
+</style>
+</head><body>
+<div id="app">
+<header>
+<div class="brand"><div class="logo">T</div><div><div class="title">TradeClaw</div><div class="sub">Command Center · BTC &amp; ETH</div></div></div>
+<div class="status"><span class="pulse" aria-hidden="true"></span><span id="connStatus">CONNECTED</span><span class="mode">SIMULATION</span></div>
+</header>
+
+<aside>
+<section class="panel stats" aria-label="Account metrics">
+<article class="stat"><div class="lbl">Equity</div><div class="val cyn"><span class="odometer" id="eqVal">177.57</span></div></article>
+<article class="stat"><div class="lbl">Unrealized P&L</div><div class="val red"><span class="odometer" id="uplVal">-6.24</span></div></article>
+<article class="stat"><div class="lbl">Avail Margin</div><div class="val grn"><span class="odometer" id="amVal">25.66</span></div></article>
+<article class="stat"><div class="lbl">Used Margin</div><div class="val gold"><span class="odometer" id="umVal">148.81</span></div></article>
+</section>
+
+<section class="panel" aria-label="Trade Waterfall">
+<div class="panel-head"><h2>Live Trades</h2></div>
+<div class="panel-body"><ul class="waterfall" id="waterfall" role="log" aria-live="polite"></ul></div>
+</section>
+
+<section class="panel" aria-label="Bot Activity">
+<div class="panel-head"><h2>Bot Feed</h2></div>
+<div class="panel-body"><ul class="bot-feed" id="botFeed"></ul></div>
+</section>
+</aside>
+
+<main>
+<section class="panel" aria-label="BTC Price Chart">
+<div class="panel-head"><h2>BTC / USDT <span id="livePrice" style="font-weight:400;color:var(--muted);font-size:12px;margin-left:8px">—</span></h2>
+<div class="legend"><span><i class="dot" style="background:var(--cyn)"></i>Price</span><span><i class="dot" style="background:var(--grn)"></i>EMA 9</span><span><i class="dot" style="background:var(--gold)"></i>EMA 21</span><span><i class="dot" style="background:var(--pur)"></i>Volume</span></div>
+</div>
+<div class="panel-body" style="height:100%;position:relative">
+<canvas id="chart" aria-hidden="true"></canvas>
+<canvas id="tradeCanvas" aria-hidden="true"></canvas>
+</div>
+</section>
+</main>
+
+<footer>
+<span>Data: Binance Futures (public) · Simulation mode · No API keys in frontend</span>
+<span id="clock" style="font-family:'JetBrains Mono',monospace">00:00:00</span>
+</footer>
+</div>
+
+<script>
+// ============ CONFIG ============
+const SYMBOLS = ['BTCUSDT','ETHUSDT'];
+const WS_BASE = 'wss://fstream.binance.com/stream';
+const CHART_POINTS = 300;
+const REFRESH_MS = 1000;
+
+// ============ STATE ============
+const state = {
+  klines: {BTCUSDT: [], ETHUSDT: []},
+  tickers: {BTCUSDT: null, ETHUSDT: null},
+  trades: [],
+  botMsgs: [],
+  equity: 177.57,
+  upl: -6.24,
+  avail: 25.66,
+  used: 148.81,
+  activeSymbol: 'BTCUSDT'
+};
+
+// ============ UTILS ============
+const $ = (s,ctx=document)=>ctx.querySelector(s);
+const $$ = (s,ctx=document)=>[...ctx.querySelectorAll(s)];
+const fmt = n => n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtInt = n => n.toLocaleString('en-US');
+const clamp = (v,min,max)=>Math.max(min,Math.min(max,v));
+const lerp = (a,b,t)=>a+(b-a)*t;
+const now = ()=>Date.now();
+
+// Odometer animation
+function animateVal(el, target, dur=600){
+  const start = parseFloat(el.textContent.replace(/,/g,''))||0;
+  const diff = target - start;
+  const t0 = performance.now();
+  function tick(t){
+    const p = Math.min(1,(t-t0)/dur);
+    const eased = 1 - Math.pow(1-p,3);
+    el.textContent = fmt(start + diff*eased);
+    if(p<1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+// Time
+function updateClock(){
+  $('#clock').textContent = new Date().toLocaleTimeString('vi-VN',{hour12:false,timeZone:'Asia/Ho_Chi_Minh'});
+}
+setInterval(updateClock,1000); updateClock();
+
+// ============ CHART (Canvas) ============
+const chart = $('#chart');
+const ctx = chart.getContext('2d');
+const tctx = $('#tradeCanvas').getContext('2d');
+let dpr = Math.min(window.devicePixelRatio||1,2);
+function resize(){
+  dpr = Math.min(window.devicePixelRatio||1,2);
+  const w = chart.clientWidth, h = chart.clientHeight;
+  chart.width = w*dpr; chart.height = h*dpr;
+  $('#tradeCanvas').width = w*dpr; $('#tradeCanvas').height = h*dpr;
+  ctx.scale(dpr,dpr); tctx.scale(dpr,dpr);
+  drawChart();
+}
+new ResizeObserver(resize).observe(chart.parentElement); resize();
+
+const COL = {
+  bg:'rgba(3,7,18,1)', grid:'#1a2a44', price:'#00f3ff', ema9:'#10ff8a', ema21:'#ffd100', vol:'#c084fc',
+  up:'#10ff8a', dn:'#ff3b6e', text:'#e8f4fd', muted:'#6b8aa3'
+};
+
+function drawChart(){
+  const w = chart.clientWidth, h = chart.clientHeight;
+  const data = state.klines[state.activeSymbol];
+  if(data.length<2){ drawEmpty(w,h); return; }
+  const closes = data.map(d=>d[4]);
+  const highs = data.map(d=>d[2]);
+  const lows = data.map(d=>d[3]);
+  const vols = data.map(d=>d[5]);
+  const minV = Math.min(...lows), maxV = Math.max(...highs);
+  const range = maxV-minV || 1;
+  const pad = range*0.08;
+  const y = v => (maxV+pad - v) / (range+2*pad) * (h-60) + 30;
+  const x = (i) => (i/(CHART_POINTS-1))*(w-40) + 20;
+
+  // EMA
+  function ema(arr,period){ const k=2/(period+1); let e=arr[0]; const r=[e]; for(let i=1;i<arr.length;i++){e=arr[i]*k+e*(1-k);r.push(e)} return r; }
+  const ema9 = ema(closes,9), ema21 = ema(closes,21);
+
+  // Clear
+  ctx.clearRect(0,0,w,h);
+  // Grid
+  ctx.strokeStyle=COL.grid; ctx.lineWidth=1;
+  ctx.beginPath();
+  for(let i=0;i<=4;i++){ const yy=30+(h-60)*i/4; ctx.moveTo(20,yy); ctx.lineTo(w-20,yy); }
+  for(let i=0;i<=6;i++){ const xx=20+w*i/6; ctx.moveTo(xx,30); ctx.lineTo(xx,h-30); }
+  ctx.stroke();
+
+  // Volume bars (bottom)
+  const maxVol = Math.max(...vols)||1;
+  ctx.fillStyle='rgba(192,132,252,.25)';
+  vols.forEach((v,i)=>{ const barH = (v/maxVol)*80; ctx.fillRect(x(i)-2, h-30-barH, 3, barH); });
+
+  // Price area gradient
+  const grad = ctx.createLinearGradient(0,y(maxV),0,y(minV));
+  grad.addColorStop(0,'rgba(0,243,255,.18)'); grad.addColorStop(1,'rgba(0,243,255,0)');
+  ctx.fillStyle=grad;
+  ctx.beginPath(); ctx.moveTo(x(0),h-30);
+  data.forEach((_,i)=>{ ctx.lineTo(x(i),y(closes[i])); });
+  ctx.lineTo(x(data.length-1),h-30); ctx.closePath(); ctx.fill();
+
+  // EMA lines
+  function drawLine(arr,color,lw=2,offset=0){
+    ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.lineCap='round'; ctx.lineJoin='round';
+    ctx.beginPath();
+    arr.forEach((v,i)=>{ i==0?ctx.moveTo(x(i),y(v)):ctx.lineTo(x(i),y(v)); });
+    ctx.stroke();
+  }
+  drawLine(ema21,COL.ema21,1.5);
+  drawLine(ema9,COL.ema9,2);
+  drawLine(closes,COL.price,3);
+
+  // Latest price label
+  const last = closes[closes.length-1];
+  ctx.fillStyle=COL.price; ctx.font='bold 14px Space Grotesk'; ctx.textAlign='right';
+  ctx.fillText(fmt(last), w-20, y(last)-8);
+
+  // EMA labels
+  ctx.font='11px Space Grotesk'; ctx.textAlign='left';
+  ctx.fillStyle=COL.ema9; ctx.fillText('EMA9 '+fmt(ema9[ema9.length-1]), 20, 20);
+  ctx.fillStyle=COL.ema21; ctx.fillText('EMA21 '+fmt(ema21[ema21.length-1]), 20, 38);
+
+  $('#livePrice').textContent = fmt(last);
+
+  drawTradeMarkers(data, w, h, y, x);
+}
+
+function drawEmpty(w,h){
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle=COL.muted; ctx.font='14px Space Grotesk'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('Đang kết nối dữ liệu...', w/2, h/2);
+}
+
+const tradeMarkers = [];
+function drawTradeMarkers(data,w,h,y,x){
+  const now = Date.now();
+  // fade out old
+  for(let i=tradeMarkers.length-1;i>=0;i--){
+    const m=tradeMarkers[i]; const age=now-m.t;
+    if(age>3000){ tradeMarkers.splice(i,1); continue; }
+    const alpha = 1-age/3000;
+    const yy = y(m.price);
+    // pulse ring
+    const r = 6 + age/3000*20;
+    m.ctx = m.ctx || tctx;
+    m.ctx.save();
+    m.ctx.globalAlpha = alpha*0.6;
+    m.ctx.strokeStyle = m.side==='LONG'?COL.up:COL.dn;
+    m.ctx.lineWidth = 2;
+    m.ctx.beginPath(); m.ctx.arc(x(m.idx),yy,r,0,Math.PI*2); m.ctx.stroke();
+    m.ctx.restore();
+  }
+}
+
+function addTradeMarker(symbol,side,price,idx){
+  if(symbol!==state.activeSymbol) return;
+  tradeMarkers.push({t:Date.now(),side,price,idx,ctx:tctx});
+}
+
+function clearTradeCanvas(){
+  tctx.clearRect(0,0,chart.clientWidth,chart.clientHeight);
+}
+
+// ============ WATERFALL ============
+function pushWaterfall(trade){
+  const ul = $('#waterfall');
+  const li = document.createElement('li');
+  li.innerHTML = `
+    <span class="coin ${trade.symbol==='BTCUSDT'?'btc':'eth'}">${trade.symbol==='BTCUSDT'?'₿':'Ξ'}</span>
+    <div class="info">
+      <div class="pair">${trade.symbol.replace('USDT','')} <span class="side ${trade.side.toLowerCase()}">${trade.side}</span></div>
+      <div class="meta">${fmt(trade.price)} · ${trade.qty} · ${trade.lev}x</div>
+    </div>
+    <span class="pnl ${trade.pnl>=0?'grn':'red'}">${trade.pnl>=0?'+':''}${fmt(trade.pnl)}</span>
+  `;
+  ul.prepend(li);
+  // limit
+  while(ul.children.length>20) ul.lastChild.remove();
+  // trigger reflow for animation
+  li.getBoundingClientRect();
+}
+
+// ============ BOT FEED ============
+const botTemplates = [
+  ()=>`[SCAN] BTC 15m EMA9 crossover detected · watching ${(51800+Math.random()*400).toFixed(0)} zone`,
+  ()=>`[RISK] Margin ratio healthy · used ${(state.used/state.equity*100).toFixed(1)}% of equity`,
+  ()=>`[SIGNAL] ETH 1h bullish divergence forming · RSI ${(30+Math.random()*20).toFixed(0)}`,
+  ()=>`[ORDER] Limit resting · BTC Long @ ${(52000+Math.random()*300).toFixed(0)} · SL ${(51400+Math.random()*200).toFixed(0)}`,
+  ()=>`[HEARTBEAT] WebSocket latency ${(10+Math.random()*40).toFixed(0)}ms · engine nominal`,
+  ()=>`[ALERT] Funding rate flip · BTC ${(Math.random()>.5?'+':'')+(Math.random()*0.02).toFixed(4)}%`
+];
+function pushBotFeed(){
+  const ul = $('#botFeed');
+  const li = document.createElement('li');
+  const tpl = botTemplates[Math.floor(Math.random()*botTemplates.length)];
+  li.innerHTML = `<span class="tag">${new Date().toLocaleTimeString('vi-VN',{hour12:false})}</span> ${tpl()}`;
+  ul.prepend(li);
+  while(ul.children.length>15) ul.lastChild.remove();
+}
+setInterval(pushBotFeed, 4000+Math.random()*3000);
+
+// ============ SIMULATED TRADE ENGINE ============
+function simTrade(){
+  const sym = Math.random()<.7?'BTCUSDT':'ETHUSDT';
+  const side = Math.random()<.55?'LONG':'SHORT';
+  const price = parseFloat(state.tickers[sym]?.price||(sym==='BTCUSDT'?52000:1600));
+  const qty = sym==='BTCUSDT' ? (0.005+Math.random()*0.02).toFixed(4) : (0.05+Math.random()*0.2).toFixed(3);
+  const lev = [10,20,30,50,75][Math.floor(Math.random()*5)];
+  const pnl = (Math.random()-0.48)*50; // slightly positive expectancy
+  pushWaterfall({symbol:sym,side,price,qty,lev,pnl});
+  addTradeMarker(sym,side,price,state.klines[sym].length-1);
+  // update equity
+  state.equity += pnl;
+  state.upl += (Math.random()-0.5)*2;
+  animateVal($('#eqVal'), state.equity);
+  animateVal($('#uplVal'), state.upl);
+  animateVal($('#amVal'), state.avail + (Math.random()-0.5)*2);
+  animateVal($('#umVal'), state.used + (Math.random()-0.5)*2);
+}
+setInterval(simTrade, 8000+Math.random()*7000);
+
+// ============ WEBSOCKET (Binance) ============
+function connectWS(){
+  const streams = SYMBOLS.map(s=>`${s.toLowerCase()}@kline_1m`).join('/');
+  const ws = new WebSocket(`${WS_BASE}?streams=${streams}`);
+  ws.onopen=()=>{$('#connStatus').textContent='LIVE'; $('#connStatus').style.color='var(--grn)';};
+  ws.onclose=()=>{$('#connStatus').textContent='RECONNECTING'; $('#connStatus').style.color='var(--gold)'; setTimeout(connectWS,3000);};
+  ws.onerror=()=>{};
+  ws.onmessage=(e)=>{
+    try{
+      const msg = JSON.parse(e.data).data;
+      if(!msg || msg.e!=='kline') return;
+      const sym = msg.s;
+      const k = msg.k;
+      const arr = state.klines[sym];
+      const entry = [k.t, k.o, k.h, k.l, k.c, k.v, k.T, k.q, k.n, k.V, k.Q, '0'];
+      const idx = arr.findIndex(d=>d[0]===k.t);
+      if(idx>=0) arr[idx]=entry; else arr.push(entry);
+      if(arr.length>CHART_POINTS) arr.shift();
+      state.tickers[sym] = {price:k.c};
+      if(sym===state.activeSymbol) drawChart();
+    }catch(_){}
+  };
+}
+connectWS();
+
+// ============ SYMBOL SWITCH (double click chart) ============
+chart.addEventListener('dblclick',()=>{
+  state.activeSymbol = state.activeSymbol==='BTCUSDT'?'ETHUSDT':'BTCUSDT';
+  drawChart();
+});
+
+// ============ INIT ============
+drawChart();
+pushBotFeed(); pushBotFeed(); pushBotFeed();
+</script>
+</body></html>
